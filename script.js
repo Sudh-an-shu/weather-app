@@ -2,7 +2,7 @@ async function getWeather() {
 
     const city = document.getElementById("city").value;
 
-    const apiKey = "ee2997f3eade916cc9d7a10e21e86da9";
+    const apiKey = "52074f2dfe03a8752138668bbbe82933";
 
     const url =
     `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
