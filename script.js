@@ -4,8 +4,7 @@ async function getWeather() {
 
     const apiKey = "52074f2dfe03a8752138668bbbe82933";
 
-    const url =
-    `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
 
     try {
 
@@ -14,8 +13,10 @@ async function getWeather() {
         const data = await response.json();
 
         if (data.cod == "404") {
+
             document.getElementById("weatherResult").innerHTML =
             "❌ City not found";
+
             return;
         }
 
@@ -32,5 +33,6 @@ async function getWeather() {
         document.getElementById("weatherResult").innerHTML =
         "⚠ Error fetching weather data";
 
+        console.log(error);
     }
 }
