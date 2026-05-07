@@ -2,9 +2,7 @@ async function getWeather() {
 
     const city = document.getElementById("city").value;
 
-    const apiKey = "52074f2dfe03a8752138668bbbe82933";
-
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+    const url = "https://wttr.in/" + city + "?format=j1";
 
     try {
 
@@ -12,27 +10,20 @@ async function getWeather() {
 
         const data = await response.json();
 
-        if (data.cod == "404") {
+        const current = data.current_condition[0];
 
-            document.getElementById("weatherResult").innerHTML =
-            "❌ City not found";
-
-            return;
-        }
-
-        document.getElementById("weatherResult").innerHTML = `
-            <h2>${data.name}</h2>
-            <p>🌡 Temperature: ${data.main.temp} °C</p>
-            <p>☁ Weather: ${data.weather[0].description}</p>
-            <p>💨 Wind Speed: ${data.wind.speed} m/s</p>
-            <p>💧 Humidity: ${data.main.humidity}%</p>
-        `;
+        document.getElementById("weatherResult").innerHTML =
+            "<h2>" + city + "</h2>" +
+            "<p>🌡 Temperature: " + current.temp_C + " °C</p>" +
+            "<p>☁ Weather: " + current.weatherDesc[0].value + "</p>" +
+            "<p>💨 Wind Speed: " + current.windspeedKmph + " km/h</p>" +
+            "<p>💧 Humidity: " + current.humidity + "%</p>";
 
     } catch (error) {
 
-        document.getElementById("weatherResult").innerHTML =
-        "⚠ Error fetching weather data";
-
         console.log(error);
+
+        document.getElementById("weatherResult").innerHTML =
+            "⚠ Error fetching weather data";
     }
 }
